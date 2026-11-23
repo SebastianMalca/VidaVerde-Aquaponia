@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Ilustración del sistema de acuaponía VidaVerde">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10251a"/>
+      <stop offset="0.55" stop-color="#1b3a28"/>
+      <stop offset="1" stop-color="#24513a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#a7d8cf" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#a7d8cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f9e91" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0d1f16" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7d6c2"/>
+      <stop offset="1" stop-color="#5b8f63"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fb08f"/>
+      <stop offset="1" stop-color="#3f6b45"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#a7d8cf" stroke-opacity="0.1">
+    <circle cx="940" cy="310" r="190"/>
+    <circle cx="940" cy="310" r="280"/>
+    <circle cx="940" cy="310" r="370"/>
+  </g>
+
+  <g stroke="#8fb08f" stroke-opacity="0.5" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M1080 640c-10-130 26-235 118-304"/>
+    <path d="M1010 660c-4-96 18-176 72-236"/>
+    <path d="M1140 660c8-86 44-154 104-196"/>
+  </g>
+
+  <path d="M1198 336c-82 10-136 58-150 132 74 4 132-44 150-132Z" fill="url(#leaf)"/>
+  <path d="M1198 336c-30 42-66 84-122 112" stroke="#12281c" stroke-opacity="0.3" stroke-width="2" fill="none"/>
+  <path d="M1082 424c-58 8-98 40-110 94 54 4 96-32 110-94Z" fill="url(#leafDark)"/>
+  <path d="M1082 424c-24 30-52 58-92 78" stroke="#12281c" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+  <path d="M1244 464c-46 8-78 36-88 82 46 2 78-28 88-82Z" fill="url(#leaf)" opacity="0.85"/>
+  <path d="M1244 464c-20 24-42 48-72 64" stroke="#12281c" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+
+  <path d="M0 545c118-26 214-8 322 10 128 22 232 22 354-6 136-32 258-30 372 2 92 26 162 30 232 18v151H0Z" fill="url(#water)"/>
+  <path d="M0 562c118-24 216-6 324 12 128 20 230 20 352-8 136-30 260-28 374 4 92 24 160 28 230 16" fill="none" stroke="#a7d8cf" stroke-opacity="0.3" stroke-width="2"/>
+
+  <g transform="translate(760 472)">
+    <path d="M0 34c58-52 158-52 218 0-60 52-160 52-218 0Z" fill="#a7d8cf" opacity="0.75"/>
+    <path d="M0 34 70 4v60Z" fill="#a7d8cf" opacity="0.75"/>
+    <circle cx="182" cy="24" r="5" fill="#10251a"/>
+    <path d="M70 22c22-8 44-10 66-8" fill="none" stroke="#10251a" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g fill="none" stroke="#a7d8cf" stroke-opacity="0.35" stroke-width="2">
+    <circle cx="1062" cy="512" r="7"/>
+    <circle cx="1090" cy="480" r="4"/>
+    <circle cx="1042" cy="470" r="3"/>
+    <circle cx="1110" cy="530" r="3"/>
+  </g>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#f4f1e8">
+    <text x="48" y="60" font-size="15" letter-spacing="6" fill="#a7d8cf">VIDAVERDE</text>
+    <text x="48" y="82" font-size="11" letter-spacing="3" fill="#f4f1e8" fill-opacity="0.55">AQUAPONÍA</text>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+</svg>
