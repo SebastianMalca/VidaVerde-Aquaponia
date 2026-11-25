@@ -54,6 +54,12 @@ const icons = {
       <path d="m13 6 6 6-6 6" />
     </>
   ),
+  arrowLeft: (
+    <>
+      <path d="M20 12H5" />
+      <path d="m11 18-6-6 6-6" />
+    </>
+  ),
   arrowUpRight: (
     <>
       <path d="M7 17 17 7" />

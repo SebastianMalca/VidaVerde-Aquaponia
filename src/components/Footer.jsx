@@ -22,7 +22,7 @@ export default function Footer() {
 
         <nav className="footer__links" aria-label="Enlaces del pie">
           <a href="#datos">Datos</a>
-          <a href="#ciclo">Ciclo</a>
+          <a href="#acuaponeria">Acuaponería</a>
           <a href="#video">Video</a>
           <a href="#inicio">Volver arriba</a>
         </nav>

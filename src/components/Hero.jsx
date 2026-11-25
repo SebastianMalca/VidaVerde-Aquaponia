@@ -81,6 +81,10 @@ export default function Hero() {
             Explorar los datos
             <Icon name="arrowRight" size={17} />
           </a>
+          <a className="btn btn--pill-brand" href="#acuaponeria">
+            <Icon name="fish" size={16} />
+            Acuaponería
+          </a>
           <a className="btn btn--ghost" href="#video">
             <Icon name="play" size={14} />
             Ver el video
@@ -104,6 +108,22 @@ export default function Hero() {
       </div>
 
       <div className="hero__visual">
+        <div className="hero-art">
+          <img
+            src="/assets/Environment-bro.svg"
+            alt="Ilustración del ecosistema sustentable VidaVerde"
+            className="hero-art__img"
+          />
+          <a
+            href="https://storyset.com/nature"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-art__attribution"
+          >
+            Nature illustrations by Storyset
+          </a>
+        </div>
+
         <aside className="hero-panel" aria-label="Resumen de la última lectura">
           <div className="hero-panel__head">
             <span className="hero-panel__status">

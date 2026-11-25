@@ -328,6 +328,18 @@ a {
   background: rgba(167, 216, 207, 0.24);
 }
 
+.btn--pill-brand {
+  border-color: rgba(79, 158, 145, 0.45);
+  background: rgba(167, 216, 207, 0.22);
+  color: var(--forest-800);
+}
+
+.btn--pill-brand:hover {
+  background: rgba(167, 216, 207, 0.45);
+  border-color: var(--aqua-500);
+  box-shadow: 0 10px 22px -12px rgba(79, 158, 145, 0.6);
+}
+
 /* ---------- Shared pieces ---------- */
 
 .eyebrow {
@@ -494,7 +506,59 @@ a {
 .hero__visual {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   animation: rise 0.8s 0.1s ease both;
+}
+
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 16px 20px 10px;
+  border: 1px solid rgba(226, 221, 207, 0.9);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(224, 241, 237, 0.4));
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.hero-art__img {
+  width: 100%;
+  max-width: 290px;
+  max-height: 220px;
+  object-fit: contain;
+  animation: floatArt 5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(18, 40, 28, 0.08));
+}
+
+@keyframes floatArt {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-art__attribution {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.hero-art__attribution:hover {
+  opacity: 1;
+  color: var(--forest-800);
+  text-decoration: underline;
 }
 
 .hero__visual::before {
@@ -981,69 +1045,2398 @@ a {
   text-transform: capitalize;
 }
 
-/* ---------- Cycle ---------- */
+/* ---------- Cycle / Aquaponics Interactive Viewer ---------- */
 
-.cycle-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+.aquaponics-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
-.cycle-card {
+.aquaponics-viewer__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 4px 10px;
+  scrollbar-width: thin;
+}
+
+.aquaponics-viewer__step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.aquaponics-viewer__step-btn:hover {
+  background: #fff;
+  border-color: var(--sage-400);
+  color: var(--forest-900);
+}
+
+.aquaponics-viewer__step-btn--active {
+  background: var(--forest-800);
+  border-color: var(--forest-800);
+  color: var(--cream-50);
+  box-shadow: 0 8px 20px -8px rgba(18, 40, 28, 0.6);
+}
+
+.aquaponics-viewer__step-btn--active .step-num {
+  background: rgba(183, 214, 194, 0.3);
+  color: var(--sage-300);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--cream-200);
+  color: var(--forest-700);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.aquaponics-viewer__stage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .aquaponics-viewer__stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aquaponics-viewer__canvas {
   position: relative;
   overflow: hidden;
-  padding: 28px 26px;
   border: 1px solid var(--line);
-  border-radius: 24px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.8), rgba(244, 241, 232, 0.55));
+  border-radius: 26px;
+  background: linear-gradient(145deg, #ffffff, #f7f5ed);
+  box-shadow: var(--shadow-card);
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.canvas-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cycle-svg {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  filter: drop-shadow(0 4px 12px rgba(18, 40, 28, 0.05));
+}
+
+.aquaponics-viewer__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 34px 30px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.85), rgba(244, 241, 232, 0.65));
   box-shadow: var(--shadow-card);
 }
 
-.cycle-card::after {
-  content: '';
-  position: absolute;
-  right: -50px;
-  bottom: -60px;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(167, 216, 207, 0.3), transparent 70%);
-}
-
-.cycle-card__num {
-  position: absolute;
-  top: 18px;
-  right: 22px;
+.aquaponics-viewer__info h3 {
+  margin-top: 14px;
   font-family: var(--font-display);
-  font-size: 2.6rem;
-  line-height: 1;
-  color: rgba(91, 143, 99, 0.18);
-}
-
-.cycle-card__icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
-  background: var(--forest-800);
-  color: var(--sage-300);
-  box-shadow: 0 12px 24px -16px rgba(18, 40, 28, 0.7);
-}
-
-.cycle-card h3 {
-  margin-top: 20px;
-  font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
   font-weight: 500;
+  line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--forest-900);
 }
 
-.cycle-card p {
-  margin-top: 8px;
-  font-size: 0.83rem;
+.aquaponics-viewer__desc {
+  margin-top: 12px;
+  font-size: 0.94rem;
   color: var(--muted);
+  line-height: 1.65;
+}
+
+.aquaponics-viewer__highlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(183, 214, 194, 0.28);
+  border: 1px solid rgba(143, 176, 143, 0.4);
+  color: var(--forest-800);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.aquaponics-viewer__highlight svg {
+  flex-shrink: 0;
+  color: var(--leaf-500);
+}
+
+.aquaponics-viewer__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.aquaponics-viewer__counter {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.aquaponics-viewer__counter strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--forest-900);
+}
+
+/* ==========================================================================
+   ACUAPONERÍA INTERACTIVE VIEWER (PASOS 1 A 6)
+   ========================================================================== */
+
+/* Universal Canvas Badges & Status Dots */
+.canvas-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(18, 40, 28, 0.9);
+  color: var(--cream-50);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.canvas-badge--top {
+  bottom: auto;
+  top: 14px;
+  left: 16px;
+}
+
+.canvas-badge .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e07a5f;
+  flex-shrink: 0;
+  box-shadow: 0 0 7px rgba(224, 122, 95, 0.85);
+  animation: pulseStatusDot 1.8s ease-in-out infinite;
+}
+
+.canvas-badge .status-dot--aqua {
+  background: var(--aqua-300);
+  box-shadow: 0 0 7px rgba(167, 216, 207, 0.9);
+}
+
+.canvas-badge .status-dot--leaf {
+  background: #4ade80;
+  box-shadow: 0 0 7px rgba(74, 222, 128, 0.9);
+}
+
+@keyframes pulseStatusDot {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* ---------- PASO 1: PECERA, MÚLTIPLES PECES Y DESECHOS AL SUELO ---------- */
+
+.tank-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--forest-800);
+  background: linear-gradient(180deg, #d3efe9 0%, #9dd5c9 45%, #5a9e91 100%);
+  box-shadow: inset 0 2px 14px rgba(18, 40, 28, 0.15);
+}
+
+.tank-water-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.45), transparent 60%);
+}
+
+.tank-surface-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.05));
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  animation: surfaceWave 3s ease-in-out infinite alternate;
+}
+
+@keyframes surfaceWave {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+
+/* Burbujas de aireación */
+.tank-bubble {
+  position: absolute;
+  bottom: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.tank-bubble--1 {
+  left: 65px;
+  width: 8px;
+  height: 8px;
+  animation: bubbleRiseUp 3.2s ease-in infinite;
+}
+
+.tank-bubble--2 {
+  left: 80px;
+  width: 13px;
+  height: 13px;
+  animation: bubbleRiseUp 4s 0.9s ease-in infinite;
+}
+
+.tank-bubble--3 {
+  left: 98px;
+  width: 9px;
+  height: 9px;
+  animation: bubbleRiseUp 3.5s 1.7s ease-in infinite;
+}
+
+.tank-bubble--4 {
+  left: 72px;
+  width: 6px;
+  height: 6px;
+  animation: bubbleRiseUp 2.8s 2.2s ease-in infinite;
+}
+
+.tank-bubble--5 {
+  left: 90px;
+  width: 11px;
+  height: 11px;
+  animation: bubbleRiseUp 4.4s 0.4s ease-in infinite;
+}
+
+@keyframes bubbleRiseUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.1;
+  }
+  20% { opacity: 0.8; }
+  90% { opacity: 0.7; }
+  100% {
+    transform: translateY(-240px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.tank-aerator {
+  position: absolute;
+  bottom: 12px;
+  left: 60px;
+  width: 50px;
+  height: 14px;
+  background: #395245;
+  border-radius: 6px;
+  border: 1px solid #1b3a28;
+  z-index: 3;
+}
+
+/* Sustrato y piedras del fondo */
+.tank-substrate {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: linear-gradient(180deg, #44594c 0%, #2b3d33 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+
+.gravel-pebble {
+  position: absolute;
+  border-radius: 50% 45% 55% 40%;
+  background: #5c7465;
+  border: 1px solid #36493d;
+}
+
+.pebble--1 {
+  left: 18%;
+  bottom: 7px;
+  width: 15px;
+  height: 9px;
+}
+
+.pebble--2 {
+  left: 45%;
+  bottom: 8px;
+  width: 19px;
+  height: 10px;
+}
+
+.pebble--3 {
+  left: 68%;
+  bottom: 6px;
+  width: 14px;
+  height: 8px;
+}
+
+/* Múltiples Peces Nadando (Dead fish.svg con SMIL activa) */
+.tank-fish-wrapper {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tank-fish-asset {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(18, 40, 28, 0.3));
+}
+
+/* Pez 1: Principal */
+.tank-fish-wrapper--primary {
+  width: 140px;
+  height: 140px;
+  top: 14%;
+  left: 18%;
+  animation: fishPatrolPrimary 8s ease-in-out infinite;
+}
+
+@keyframes fishPatrolPrimary {
+  0% { transform: translate(0, 0) scaleX(1); }
+  45% { transform: translate(125px, -15px) scaleX(1); }
+  50% { transform: translate(130px, -15px) scaleX(-1); }
+  95% { transform: translate(-10px, 8px) scaleX(-1); }
+  100% { transform: translate(0, 0) scaleX(1); }
+}
+
+/* Pez 2: Secundario */
+.tank-fish-wrapper--secondary {
+  width: 100px;
+  height: 100px;
+  top: 40%;
+  left: 30%;
+  animation: fishPatrolSecondary 10s 1.5s ease-in-out infinite;
+}
+
+.tank-fish-asset--secondary {
+  filter: drop-shadow(0 4px 10px rgba(18, 40, 28, 0.25));
+}
+
+@keyframes fishPatrolSecondary {
+  0% { transform: translate(0, 0) scaleX(1); }
+  45% { transform: translate(90px, 10px) scaleX(1); }
+  50% { transform: translate(95px, 10px) scaleX(-1); }
+  95% { transform: translate(-20px, -8px) scaleX(-1); }
+  100% { transform: translate(0, 0) scaleX(1); }
+}
+
+/* Pez 3: Profundidad de fondo */
+.tank-fish-wrapper--tertiary {
+  width: 75px;
+  height: 75px;
+  top: 18%;
+  left: 55%;
+  opacity: 0.82;
+  filter: saturate(0.85);
+  animation: fishPatrolTertiary 9s 3s ease-in-out infinite;
+}
+
+@keyframes fishPatrolTertiary {
+  0% { transform: translate(0, 0) scaleX(-1); }
+  45% { transform: translate(-80px, 10px) scaleX(-1); }
+  50% { transform: translate(-85px, 10px) scaleX(1); }
+  95% { transform: translate(15px, -6px) scaleX(1); }
+  100% { transform: translate(0, 0) scaleX(-1); }
+}
+
+/* Desechos de peces: Caen al suelo y luego son succionados por la tubería */
+.tank-waste-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.waste-floor-blob {
+  position: absolute;
+  border-radius: 50%;
+  background: #5a3818;
+  border: 1px solid #38200b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+}
+
+.waste-floor-blob--1 {
+  width: 11px;
+  height: 10px;
+  top: 32%;
+  left: 22%;
+  animation: wasteFallAndDrain1 5s 0s ease-in-out infinite;
+}
+
+.waste-floor-blob--2 {
+  width: 8px;
+  height: 8px;
+  top: 36%;
+  left: 28%;
+  animation: wasteFallAndDrain2 5.2s 1.2s ease-in-out infinite;
+}
+
+.waste-floor-blob--3 {
+  width: 10px;
+  height: 9px;
+  top: 50%;
+  left: 38%;
+  animation: wasteFallAndDrain3 4.8s 2.3s ease-in-out infinite;
+}
+
+.waste-floor-blob--4 {
+  width: 7px;
+  height: 7px;
+  top: 52%;
+  left: 32%;
+  animation: wasteFallAndDrain4 5.4s 3.5s ease-in-out infinite;
+}
+
+.waste-floor-blob--5 {
+  width: 9px;
+  height: 8px;
+  top: 28%;
+  left: 56%;
+  animation: wasteFallAndDrain5 5.6s 4.2s ease-in-out infinite;
+}
+
+/* FÍSICA: 1. Cae verticalmente -> 2. Golpea y reposa en el suelo -> 3. Es succionado por corriente */
+@keyframes wasteFallAndDrain1 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    transform: translate(3px, 20px) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(12px, 192px) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(45px, 193px) scale(0.95);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(185px, 190px) scale(0.9);
+    opacity: 0.95;
+  }
+  92% {
+    transform: translate(270px, 182px) scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(295px, 182px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes wasteFallAndDrain2 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    transform: translate(3px, 18px) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(10px, 178px) scale(1);
+    opacity: 1;
+  }
+  52% {
+    transform: translate(40px, 179px) scale(0.95);
+    opacity: 1;
+  }
+  76% {
+    transform: translate(160px, 176px) scale(0.85);
+    opacity: 0.9;
+  }
+  93% {
+    transform: translate(235px, 168px) scale(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(260px, 168px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes wasteFallAndDrain3 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(4px, 15px) scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(8px, 126px) scale(1);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(28px, 127px) scale(0.95);
+    opacity: 1;
+  }
+  74% {
+    transform: translate(120px, 124px) scale(0.85);
+    opacity: 0.9;
+  }
+  92% {
+    transform: translate(195px, 116px) scale(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(220px, 116px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes wasteFallAndDrain4 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(2px, 16px) scale(1);
+    opacity: 1;
+  }
+  32% {
+    transform: translate(6px, 120px) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(35px, 121px) scale(0.95);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(145px, 118px) scale(0.85);
+    opacity: 0.9;
+  }
+  94% {
+    transform: translate(225px, 110px) scale(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(250px, 110px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes wasteFallAndDrain5 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(4px, 25px) scale(1);
+    opacity: 0.9;
+  }
+  38% {
+    transform: translate(10px, 204px) scale(1);
+    opacity: 0.9;
+  }
+  52% {
+    transform: translate(30px, 205px) scale(0.9);
+    opacity: 0.9;
+  }
+  78% {
+    transform: translate(90px, 202px) scale(0.8);
+    opacity: 0.85;
+  }
+  94% {
+    transform: translate(150px, 194px) scale(0.5);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(175px, 194px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* Drenaje de fondo y tubería */
+.tank-drain-assembly {
+  position: absolute;
+  bottom: 14px;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  z-index: 4;
+}
+
+.tank-drain-mouth {
+  position: relative;
+  width: 44px;
+  height: 38px;
+  border-top-left-radius: 14px;
+  background: #1b3a28;
+  border-left: 2px solid #12281c;
+  border-top: 2px solid #12281c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drain-suction-vortex {
+  position: absolute;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px dashed rgba(167, 216, 207, 0.8);
+  animation: suctionVortexSpin 1.4s linear infinite;
+}
+
+@keyframes suctionVortexSpin {
+  0% { transform: rotate(0deg) scale(0.8); opacity: 0.4; }
+  50% { transform: rotate(180deg) scale(1.1); opacity: 0.9; }
+  100% { transform: rotate(360deg) scale(0.8); opacity: 0.4; }
+}
+
+.drain-flow-line {
+  width: 18px;
+  height: 3px;
+  background: var(--aqua-300);
+  border-radius: 2px;
+  animation: suctionPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes suctionPulse {
+  0% { transform: translateX(-4px) scaleX(0.7); opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { transform: translateX(6px) scaleX(1); opacity: 0.2; }
+}
+
+.tank-pipe-body {
+  position: relative;
+  width: 110px;
+  height: 38px;
+  background: #24513a;
+  border-top: 2px solid #12281c;
+  border-bottom: 2px solid #12281c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.tank-pipe-stream {
+  position: absolute;
+  inset: 4px 0 4px 0;
+  background: rgba(167, 216, 207, 0.4);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.pipe-solid-waste {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5d3f22;
+  border: 1px solid #2b190a;
+}
+
+.pipe-solid-waste--1 {
+  animation: wasteInsidePipe 1.4s linear infinite;
+}
+
+.pipe-solid-waste--2 {
+  animation: wasteInsidePipe 1.4s 0.5s linear infinite;
+}
+
+.pipe-solid-waste--3 {
+  animation: wasteInsidePipe 1.4s 1s linear infinite;
+}
+
+@keyframes wasteInsidePipe {
+  0% { left: -10px; opacity: 0.2; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 115px; opacity: 0.2; }
+}
+
+.tank-pipe-label {
+  position: relative;
+  z-index: 2;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #d5ede7;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- PASO 2: FILTRO MECÁNICO Y RETENCIÓN FÍSICA ---------- */
+
+.stage-filter {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--forest-800);
+  background: linear-gradient(90deg, #cae8e1 0%, #d8f1ec 40%, #e9faf7 100%);
+  box-shadow: inset 0 2px 14px rgba(18, 40, 28, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.filter-inlet {
+  position: relative;
+  width: 95px;
+  height: 64px;
+  background: #24513a;
+  border-radius: 0 10px 10px 0;
+  border: 2px solid #163625;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.inlet-text {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #a7d8cf;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.inlet-stream {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  background: rgba(91, 143, 99, 0.4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.inlet-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #553415;
+  border: 1px solid #361f09;
+}
+
+.inlet-particle--big1 {
+  width: 12px;
+  height: 11px;
+  animation: particleFeedInlet 2.2s linear infinite;
+}
+
+.inlet-particle--big2 {
+  width: 9px;
+  height: 9px;
+  animation: particleFeedInlet 2.5s 0.8s linear infinite;
+}
+
+.inlet-particle--sol1 {
+  width: 7px;
+  height: 7px;
+  animation: particleFeedInlet 2.1s 1.4s linear infinite;
+}
+
+.inlet-particle--sol2 {
+  width: 6px;
+  height: 6px;
+  animation: particleFeedInlet 2.4s 0.4s linear infinite;
+}
+
+@keyframes particleFeedInlet {
+  0% { left: -15px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 105px; opacity: 0.8; }
+}
+
+.filter-chamber {
+  position: relative;
+  flex: 1;
+  height: 86%;
+  margin: 0 16px;
+  border: 2px solid #24513a;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  padding: 18px 24px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.filter-chamber__water {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(167, 216, 207, 0.35) 0%, rgba(183, 214, 194, 0.25) 50%, rgba(255, 255, 255, 0.5) 100%);
+  pointer-events: none;
+}
+
+.filter-barrier {
+  position: relative;
+  width: 62px;
+  height: 100%;
+  border-radius: 8px;
+  border: 2px solid #24513a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  z-index: 2;
+}
+
+.filter-barrier--mesh {
+  background: repeating-linear-gradient(0deg, #1b3a28, #1b3a28 2px, transparent 2px, transparent 8px),
+              repeating-linear-gradient(90deg, #1b3a28, #1b3a28 2px, rgba(230, 245, 240, 0.8) 2px, rgba(230, 245, 240, 0.8) 8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.barrier-title {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #1b3a28;
+  background: #e8f5f1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  border: 1px solid #9dc7bc;
+}
+
+.trapped-solid {
+  position: absolute;
+  border-radius: 50% 40% 60% 45%;
+  background: #4a2d12;
+  border: 1px solid #2a1707;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  animation: trappedPressureVibrate 1.2s ease-in-out infinite;
+}
+
+.trapped-solid--1 {
+  width: 14px;
+  height: 12px;
+  left: -10px;
+  top: 26%;
+}
+
+.trapped-solid--2 {
+  width: 11px;
+  height: 11px;
+  left: -8px;
+  top: 52%;
+  animation-delay: 0.3s;
+}
+
+.trapped-solid--3 {
+  width: 13px;
+  height: 10px;
+  left: -9px;
+  top: 74%;
+  animation-delay: 0.7s;
+}
+
+@keyframes trappedPressureVibrate {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-2px) scale(1.05); }
+}
+
+.filter-barrier--sponge {
+  background: radial-gradient(circle, #2b6147 20%, #3e7b5d 60%, #1f4935 100%);
+  border-color: #1a422f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.sponge-texture {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#153324 18%, transparent 20%) 0 0/10px 10px;
+  opacity: 0.45;
+}
+
+.sponge-sediment {
+  position: absolute;
+  border-radius: 50%;
+  background: #68482b;
+  border: 1px solid #432b17;
+}
+
+.sediment--1 {
+  width: 8px;
+  height: 7px;
+  left: 10px;
+  top: 38%;
+}
+
+.sediment--2 {
+  width: 7px;
+  height: 6px;
+  left: 24px;
+  top: 62%;
+}
+
+.filtered-flow-stream {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 25px 0;
+}
+
+.flow-dash {
+  height: 3px;
+  background: linear-gradient(90deg, rgba(79, 158, 145, 0.3), rgba(79, 158, 145, 0.95), rgba(79, 158, 145, 0.3));
+  border-radius: 2px;
+  width: 60px;
+  animation: flowDashThrough 2s linear infinite;
+}
+
+.flow-dash--1 { animation-delay: 0s; }
+.flow-dash--2 { animation-delay: 0.65s; margin-left: 20%; }
+.flow-dash--3 { animation-delay: 1.3s; margin-left: 45%; }
+
+@keyframes flowDashThrough {
+  0% { transform: translateX(-40px); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translateX(380px); opacity: 0.2; }
+}
+
+.filter-sludge-trap {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 22px;
+  background: linear-gradient(180deg, #4d3319, #311f0d);
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #714e2a;
+}
+
+.filter-sludge-trap span {
+  font-size: 0.6rem;
+  color: #d6baa0;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.filter-outlet {
+  position: relative;
+  width: 95px;
+  height: 64px;
+  background: #24513a;
+  border-radius: 10px 0 0 10px;
+  border: 2px solid #163625;
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+  box-shadow: -2px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.outlet-text {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #a7d8cf;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.outlet-stream {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  background: rgba(167, 216, 207, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 4px;
+  overflow: hidden;
+}
+
+.clean-water-line {
+  height: 2px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 2px;
+  opacity: 0.8;
+  animation: cleanWaterDash 1.2s linear infinite;
+}
+
+@keyframes cleanWaterDash {
+  0% { transform: translateX(-20px); opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0.3; }
+}
+
+/* ---------- PASO 3: FILTRO BIOLÓGICO Y TRANSFORMACIÓN DE AMONÍACO ---------- */
+
+.stage-bio {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--forest-800);
+  background: linear-gradient(135deg, #183827 0%, #1d4631 50%, #295d43 100%);
+  box-shadow: inset 0 2px 14px rgba(18, 40, 28, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  color: var(--cream-50);
+}
+
+.bio-inlet {
+  position: relative;
+  width: 90px;
+  height: 64px;
+  background: #132b1e;
+  border-radius: 0 10px 10px 0;
+  border: 2px solid #0b1a12;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+.bio-inlet__label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #f59e0b;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.bio-inlet__stream {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  background: rgba(245, 158, 11, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ammonia-blob {
+  position: absolute;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: #d97706;
+  border: 1px solid #fef3c7;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  animation: blobMoveInlet 2.2s linear infinite;
+}
+
+.blob--1 { animation-delay: 0s; }
+.blob--2 { animation-delay: 1.1s; }
+
+@keyframes blobMoveInlet {
+  0% { left: -25px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 95px; opacity: 0; }
+}
+
+.bio-chamber {
+  position: relative;
+  flex: 1;
+  height: 86%;
+  margin: 0 14px;
+  margin-top: 14px;
+  border: 2px solid rgba(167, 216, 207, 0.4);
+  border-radius: 16px;
+  background: rgba(20, 50, 35, 0.65);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  overflow: hidden;
+}
+
+.bio-media-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px 12px;
+  place-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.bio-ball {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  animation: bioBallFloat 3.6s ease-in-out infinite alternate;
+}
+
+.bio-ball--1 { animation-delay: 0s; }
+.bio-ball--2 { animation-delay: 0.5s; }
+.bio-ball--3 { animation-delay: 1.1s; }
+.bio-ball--4 { animation-delay: 1.6s; }
+.bio-ball--5 { animation-delay: 0.8s; }
+.bio-ball--6 { animation-delay: 2.1s; }
+.bio-ball--7 { animation-delay: 0.3s; }
+.bio-ball--8 { animation-delay: 1.4s; }
+.bio-ball--9 { animation-delay: 1.9s; }
+.bio-ball--10 { animation-delay: 0.7s; }
+.bio-ball--11 { animation-delay: 2.3s; }
+.bio-ball--12 { animation-delay: 1.2s; }
+
+@keyframes bioBallFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-7px) rotate(22deg); }
+}
+
+.bio-ball__core {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0f2419;
+  border: 2px dashed #4f9e91;
+  z-index: 2;
+}
+
+.bacteria-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 158, 145, 0.8), rgba(91, 143, 99, 0.4) 60%, transparent 80%);
+  animation: bacteriaBreathe 2s ease-in-out infinite alternate;
+}
+
+@keyframes bacteriaBreathe {
+  0% { transform: scale(0.9); opacity: 0.5; }
+  100% { transform: scale(1.25); opacity: 0.95; }
+}
+
+/* Zona de conversión química NH3 -> NO2- -> NO3- */
+.conversion-zone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.transforming-particle {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.trans--1 {
+  top: 30%;
+  left: 20%;
+  animation: convertChemical1 4.5s ease-in-out infinite;
+}
+
+.trans--2 {
+  top: 50%;
+  left: 42%;
+  animation: convertChemical2 4.5s 1.5s ease-in-out infinite;
+}
+
+.trans--3 {
+  top: 68%;
+  left: 64%;
+  animation: convertChemical3 4.5s 3s ease-in-out infinite;
+}
+
+@keyframes convertChemical1 {
+  0% {
+    background: #d97706;
+    color: #fff;
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  45% {
+    background: #ea580c;
+    color: #fff;
+    transform: translateX(40px) scale(1);
+  }
+  80% {
+    background: #16a34a;
+    color: #fff;
+    transform: translateX(90px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    background: #15803d;
+    color: #fff;
+    transform: translateX(130px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes convertChemical2 {
+  0% {
+    background: #ea580c;
+    color: #fff;
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  75% {
+    background: #16a34a;
+    color: #fff;
+    transform: translateX(80px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    background: #15803d;
+    color: #fff;
+    transform: translateX(120px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes convertChemical3 {
+  0% {
+    background: #16a34a;
+    color: #fff;
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  25% { opacity: 1; }
+  85% {
+    background: #15803d;
+    color: #fff;
+    transform: translateX(70px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.bio-microscope-callout {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(14, 34, 24, 0.92);
+  border: 1px solid rgba(167, 216, 207, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.bio-microscope-callout--top-center {
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.callout-icon {
+  font-size: 1.1rem;
+}
+
+.callout-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.callout-text strong {
+  font-size: 0.68rem;
+  color: #a7d8cf;
+}
+
+.callout-text span {
+  font-size: 0.58rem;
+  color: #b7d6c2;
+}
+
+.bio-outlet {
+  position: relative;
+  width: 90px;
+  height: 64px;
+  background: #132b1e;
+  border-radius: 10px 0 0 10px;
+  border: 2px solid #0b1a12;
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+.bio-outlet__label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #86efac;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.bio-outlet__stream {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  background: rgba(34, 197, 94, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nitrate-particle {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #15803d;
+  border: 1px solid #86efac;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  animation: blobMoveOutlet 2.2s linear infinite;
+}
+
+.np--1 { animation-delay: 0s; }
+.np--2 { animation-delay: 1.1s; }
+
+@keyframes blobMoveOutlet {
+  0% { left: -25px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 95px; opacity: 0; }
+}
+
+/* ---------- PASO 4: BOMBA DE AGUA Y ELEVACIÓN VERTICAL ---------- */
+
+.stage-pump {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--forest-800);
+  background: linear-gradient(180deg, #d8f3ec 0%, #aae4d8 55%, #6bb8a9 100%);
+  box-shadow: inset 0 2px 14px rgba(18, 40, 28, 0.15);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.pump-reservoir {
+  position: relative;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.submersible-pump {
+  position: relative;
+  width: 110px;
+  height: 115px;
+  background: #163825;
+  border-radius: 14px 14px 6px 6px;
+  border: 2px solid #0e2418;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.pump-body {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pump-impeller {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px dashed #4f9e91;
+  background: #0c1e14;
+  display: grid;
+  place-items: center;
+  animation: spinImpellerRotor 0.6s linear infinite;
+}
+
+@keyframes spinImpellerRotor {
+  to { transform: rotate(360deg); }
+}
+
+.impeller-blade {
+  position: absolute;
+  width: 18px;
+  height: 3px;
+  background: #8fb08f;
+  border-radius: 2px;
+}
+
+.blade--1 { transform: rotate(0deg) translateX(8px); }
+.blade--2 { transform: rotate(90deg) translateX(8px); }
+.blade--3 { transform: rotate(180deg) translateX(8px); }
+.blade--4 { transform: rotate(270deg) translateX(8px); }
+
+.impeller-center {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #163825;
+  z-index: 2;
+}
+
+.pump-grill {
+  display: flex;
+  gap: 4px;
+}
+
+.grill-slot {
+  width: 18px;
+  height: 4px;
+  background: #09170f;
+  border-radius: 2px;
+}
+
+.pump-base {
+  width: 90%;
+  height: 8px;
+  background: #0c1e14;
+  border-radius: 4px;
+}
+
+.pump-brand-tag {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #a7d8cf;
+  letter-spacing: 0.08em;
+}
+
+.water-intake-arrows {
+  position: absolute;
+  bottom: 25px;
+  left: -8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 900;
+  color: #24513a;
+  font-size: 1.1rem;
+  animation: intakeArrowPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes intakeArrowPulse {
+  0% { transform: translateX(0); opacity: 0.4; }
+  100% { transform: translateX(8px); opacity: 1; }
+}
+
+.pump-manifold-lower {
+  position: absolute;
+  bottom: 35px;
+  right: -20px;
+  width: 28px;
+  height: 14px;
+  background: #24513a;
+  border: 2px solid #153324;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  z-index: 1;
+}
+
+.pump-triple-risers {
+  position: relative;
+  flex: 0 0 170px;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 16px;
+  padding-bottom: 14px;
+}
+
+.pump-triple-risers .riser-pipe {
+  position: relative;
+  width: 32px;
+  height: 100%;
+  background: #24513a;
+  border: 2px solid #153324;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pipe-number-tag {
+  position: absolute;
+  bottom: 6px;
+  font-size: 0.52rem;
+  font-weight: 800;
+  color: #a7d8cf;
+  background: rgba(14, 34, 24, 0.88);
+  padding: 1px 4px;
+  border-radius: 3px;
+  z-index: 3;
+}
+
+.riser-water-surge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(79, 158, 145, 0.4), rgba(167, 216, 207, 0.95), rgba(79, 158, 145, 0.4));
+  animation: surgeRushUpward 1.2s linear infinite;
+}
+
+.riser-water-surge--alt {
+  animation: surgeRushUpward 1.35s 0.4s linear infinite;
+}
+
+@keyframes surgeRushUpward {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+.surge-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.surge-bubble--1 {
+  width: 8px;
+  height: 8px;
+  left: 6px;
+  animation: bubbleSurgeLift 1.4s linear infinite;
+}
+
+.surge-bubble--2 {
+  width: 10px;
+  height: 10px;
+  left: 12px;
+  animation: bubbleSurgeLift 1.7s 0.5s linear infinite;
+}
+
+.surge-bubble--3 {
+  width: 7px;
+  height: 7px;
+  left: 8px;
+  animation: bubbleSurgeLift 1.2s 0.9s linear infinite;
+}
+
+@keyframes bubbleSurgeLift {
+  0% { bottom: -15px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { bottom: 105%; opacity: 0; }
+}
+
+.surge-arrow {
+  position: absolute;
+  font-weight: 900;
+  color: #ffffff;
+  font-size: 1rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.surge-arrow--1 { animation: arrowSurgeAscent 1.5s linear infinite; }
+.surge-arrow--2 { animation: arrowSurgeAscent 1.5s 0.5s linear infinite; }
+.surge-arrow--3 { animation: arrowSurgeAscent 1.5s 1s linear infinite; }
+
+@keyframes arrowSurgeAscent {
+  0% { bottom: -20px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { bottom: 105%; opacity: 0; }
+}
+
+.elevation-indicator {
+  position: absolute;
+  right: -55px;
+  top: 20%;
+  bottom: 20%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.elevation-line {
+  width: 2px;
+  height: 100%;
+  border-left: 2px dashed #1b3a28;
+}
+
+.elevation-label {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #1b3a28;
+  letter-spacing: 0.05em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Abstracción visual del lecho de cultivo superior */
+.growbed-abstraction {
+  position: relative;
+  width: 135px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 12px;
+  z-index: 3;
+}
+
+.growbed-header {
+  width: 100%;
+  padding: 4px 6px;
+  background: #1b3a28;
+  border: 2px solid #12281c;
+  border-radius: 8px 8px 0 0;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.growbed-title {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #d5ede7;
+  letter-spacing: 0.06em;
+}
+
+.growbed-plants-cluster {
+  width: 100%;
+  height: 82px;
+  background: linear-gradient(180deg, rgba(235, 248, 242, 0.88) 0%, rgba(183, 226, 216, 0.8) 100%);
+  border-left: 2px solid #12281c;
+  border-right: 2px solid #12281c;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding-bottom: 6px;
+}
+
+.growbed-plant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: growbedPlantSway 2.5s ease-in-out infinite alternate;
+}
+
+.growbed-plant--1 { animation-delay: 0s; }
+.growbed-plant--2 { animation-delay: 0.7s; }
+.growbed-plant--3 { animation-delay: 1.4s; }
+
+@keyframes growbedPlantSway {
+  0% { transform: translateY(0) rotate(-2deg); }
+  100% { transform: translateY(-3px) rotate(2deg); }
+}
+
+.growbed-plant-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.growbed-bed-substrate {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(180deg, #44594c 0%, #2b3d33 100%);
+  border: 2px solid #12281c;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nutrient-bed-glow {
+  width: 80%;
+  height: 4px;
+  background: #4ade80;
+  border-radius: 2px;
+  box-shadow: 0 0 10px #4ade80;
+  animation: bedGlowPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes bedGlowPulse {
+  0% { opacity: 0.4; transform: scaleX(0.8); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+/* ---------- PASO 5: PLANTAS SIN SUELO Y ABSORCIÓN RADICULAR ---------- */
+
+.stage-hydro {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--forest-800);
+  background: linear-gradient(180deg, #ecf8f3 0%, #ccefe4 45%, #92d4c4 100%);
+  box-shadow: inset 0 2px 14px rgba(18, 40, 28, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hydro-raft {
+  position: absolute;
+  top: 38%;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: #ebe6d8;
+  border-top: 3px solid #7cb387;
+  border-bottom: 2px solid #cfc7b4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.raft-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #3b5443;
+  letter-spacing: 0.08em;
+}
+
+.hydro-plants-row {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  height: 35%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding-left: 210px;
+  padding-right: 36px;
+  z-index: 5;
+}
+
+.hydro-plant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.plant-leaves {
+  position: relative;
+  width: 70px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  animation: plantLeafSwaying 3s ease-in-out infinite alternate;
+}
+
+.plant-leaves--big {
+  width: 85px;
+  height: 60px;
+  animation-duration: 3.5s;
+}
+
+@keyframes plantLeafSwaying {
+  0% { transform: rotate(-3deg); }
+  100% { transform: rotate(3deg); }
+}
+
+.leaf {
+  position: absolute;
+  border-radius: 50% 50% 0 50%;
+  background: linear-gradient(135deg, #448052 0%, #295736 100%);
+  border: 1px solid #1a3c24;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.leaf--left {
+  width: 32px;
+  height: 24px;
+  left: 8px;
+  bottom: 4px;
+  transform: rotate(-35deg);
+}
+
+.leaf--center {
+  width: 28px;
+  height: 36px;
+  bottom: 8px;
+  border-radius: 50% 50% 20% 20%;
+  background: linear-gradient(180deg, #5b9f68 0%, #346840 100%);
+}
+
+.leaf--right {
+  width: 32px;
+  height: 24px;
+  right: 8px;
+  bottom: 4px;
+  transform: rotate(35deg) scaleX(-1);
+}
+
+.plant-roots {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 110px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 3;
+}
+
+.root-strand {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.5) 80%, transparent 100%);
+  border-radius: 2px;
+}
+
+.root-strand--1 {
+  transform: rotate(-5deg);
+  height: 95px;
+}
+
+.root-strand--2 {
+  height: 110px;
+}
+
+.root-strand--3 {
+  transform: rotate(6deg);
+  height: 85px;
+}
+
+.root-pulse {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.pulse--1 { animation: rootAbsorbUpward 2.5s ease-in-out infinite; }
+.pulse--2 { animation: rootAbsorbUpward 2.5s 0.8s ease-in-out infinite; }
+.pulse--3 { animation: rootAbsorbUpward 2.5s 1.6s ease-in-out infinite; }
+
+@keyframes rootAbsorbUpward {
+  0% {
+    bottom: 5px;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  80% { opacity: 1; }
+  100% {
+    bottom: 95px;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.hydro-channel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.water-gradient-purification {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(91, 159, 104, 0.45) 0%, rgba(79, 158, 145, 0.35) 50%, rgba(220, 252, 246, 0.7) 100%);
+}
+
+.channel-nitrate {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #15803d;
+  border: 1px solid #86efac;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.cn--1 {
+  top: 40%;
+  animation: nitrateFlowRoots 3.5s linear infinite;
+}
+
+.cn--2 {
+  top: 60%;
+  animation: nitrateFlowRoots 3.5s 1.2s linear infinite;
+}
+
+.cn--3 {
+  top: 75%;
+  animation: nitrateFlowRoots 3.5s 2.4s linear infinite;
+}
+
+@keyframes nitrateFlowRoots {
+  0% { left: -30px; opacity: 0; }
+  15% { opacity: 1; }
+  60% { opacity: 0.9; }
+  85% { opacity: 0.3; transform: scale(0.6); }
+  100% { left: 360px; opacity: 0; }
+}
+
+.pure-water-outflow {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #99ded0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.pure-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #164e3f;
+  letter-spacing: 0.06em;
+}
+
+.pure-sparkle {
+  font-size: 0.9rem;
+  animation: sparkleTwinklePure 1.5s ease-in-out infinite alternate;
+}
+
+.ps--1 { animation-delay: 0s; }
+.ps--2 { animation-delay: 0.7s; }
+
+@keyframes sparkleTwinklePure {
+  0% { transform: scale(0.7) rotate(0deg); opacity: 0.4; }
+  100% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+}
+
+/* ---------- PASO 6: RETORNO DE AGUA LIMPIA A LA PECERA ---------- */
+
+.stage-return {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 360px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--forest-800);
+  background: linear-gradient(180deg, #dcf5ef 0%, #a2e5d9 45%, #5aa697 100%);
+  box-shadow: inset 0 2px 14px rgba(18, 40, 28, 0.15);
+}
+
+/* Iluminación de fondo continua, difuminada sin cortes */
+.stage-return__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 26% 28%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 48%, transparent 72%);
+  z-index: 1;
+}
+
+.return-spout {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.spout-pipe {
+  width: 100%;
+  height: 34px;
+  background: #24513a;
+  border: 2px solid #143625;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.spout-text {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #bdf2e7;
+  letter-spacing: 0.06em;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0 auto;
+}
+
+.waterfall-cascade {
+  position: relative;
+  width: 36px;
+  height: 105px;
+  display: flex;
+  justify-content: space-around;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.water-stream-line {
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(167, 216, 207, 0.8) 50%, rgba(255, 255, 255, 0.95) 100%);
+  border-radius: 2px;
+  animation: waterfallRushFlow 0.8s linear infinite;
+}
+
+.wsl--1 { animation-duration: 0.7s; }
+.wsl--2 { animation-duration: 0.9s; }
+.wsl--3 { animation-duration: 0.75s; }
+
+@keyframes waterfallRushFlow {
+  0% { transform: translateY(-50px); opacity: 0.5; }
+  100% { transform: translateY(50px); opacity: 1; }
+}
+
+.water-droplet {
+  position: absolute;
+  width: 6px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.wd--1 {
+  left: 6px;
+  animation: dropFallWaterfall 0.9s 0.2s linear infinite;
+}
+
+.wd--2 {
+  right: 6px;
+  animation: dropFallWaterfall 0.85s 0.5s linear infinite;
+}
+
+@keyframes dropFallWaterfall {
+  0% { top: 0; opacity: 1; transform: scale(0.8); }
+  100% { top: 100%; opacity: 0.2; transform: scale(1.2); }
+}
+
+.return-pond {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 74%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.pond-surface-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.05));
+  border-bottom: 2px solid rgba(255, 255, 255, 0.45);
+  animation: surfaceWave 3s ease-in-out infinite alternate;
+  z-index: 4;
+}
+
+.pond-water-pure {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(90, 175, 160, 0.3) 100%);
+}
+
+.splash-ripples {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 140px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ripple-ring {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  animation: rippleRingExpand 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.rr--1 { animation-delay: 0s; }
+.rr--2 { animation-delay: 0.7s; }
+.rr--3 { animation-delay: 1.4s; }
+
+@keyframes rippleRingExpand {
+  0% {
+    width: 10px;
+    height: 5px;
+    opacity: 1;
+  }
+  100% {
+    width: 110px;
+    height: 32px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.return-fish-group {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.return-fish {
+  position: absolute;
+  pointer-events: none;
+}
+
+.return-fish--1 {
+  width: 120px;
+  height: 120px;
+  bottom: 15%;
+  right: 18%;
+  animation: happyFishPatrol1 7s ease-in-out infinite;
+}
+
+.return-fish--2 {
+  width: 85px;
+  height: 85px;
+  bottom: 35%;
+  right: 42%;
+  animation: happyFishPatrol2 8.5s 1s ease-in-out infinite;
+}
+
+@keyframes happyFishPatrol1 {
+  0% { transform: translate(0, 0) scaleX(-1); }
+  45% { transform: translate(-90px, -15px) scaleX(-1); }
+  50% { transform: translate(-95px, -15px) scaleX(1); }
+  95% { transform: translate(15px, 8px) scaleX(1); }
+  100% { transform: translate(0, 0) scaleX(-1); }
+}
+
+@keyframes happyFishPatrol2 {
+  0% { transform: translate(0, 0) scaleX(1); }
+  45% { transform: translate(75px, 12px) scaleX(1); }
+  50% { transform: translate(80px, 12px) scaleX(-1); }
+  95% { transform: translate(-20px, -6px) scaleX(-1); }
+  100% { transform: translate(0, 0) scaleX(1); }
+}
+
+.pond-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clean-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.cb--1 {
+  width: 8px;
+  height: 8px;
+  left: 22%;
+  bottom: 20px;
+  animation: bubbleAscendPond 3s ease-in infinite;
+}
+
+.cb--2 {
+  width: 11px;
+  height: 11px;
+  left: 26%;
+  bottom: 15px;
+  animation: bubbleAscendPond 3.6s 1s ease-in infinite;
+}
+
+.cb--3 {
+  width: 6px;
+  height: 6px;
+  left: 20%;
+  bottom: 25px;
+  animation: bubbleAscendPond 2.8s 1.8s ease-in infinite;
+}
+
+@keyframes bubbleAscendPond {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-160px); opacity: 0; }
+}
+
+.closed-loop-seal {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: rgba(18, 40, 28, 0.85);
+  border: 1px solid rgba(167, 216, 207, 0.4);
+  padding: 8px 14px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 6;
+}
+
+.seal-icon {
+  font-size: 1.2rem;
+  animation: sealLoopSpin 4s linear infinite;
+}
+
+@keyframes sealLoopSpin {
+  to { transform: rotate(360deg); }
+}
+
+.closed-loop-seal strong {
+  font-size: 0.72rem;
+  color: #a7d8cf;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.closed-loop-seal small {
+  font-size: 0.58rem;
+  color: #d5ede7;
+  opacity: 0.85;
 }
 
 /* ---------- Video ---------- */

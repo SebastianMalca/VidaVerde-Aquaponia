@@ -2,7 +2,7 @@ import Icon from './Icons'
 
 const links = [
   { href: '#datos', label: 'Datos' },
-  { href: '#ciclo', label: 'El ciclo' },
+  { href: '#acuaponeria', label: 'Acuaponería' },
   { href: '#video', label: 'Video' },
 ]
 
