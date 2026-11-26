@@ -87,10 +87,12 @@ La sección de video acepta un archivo local o una URL pública en formato **MP4
 Copia tu video en:
 
 ```text
-public/video/aquaponics.mp4
+public/video/Acuaponia.mp4
 ```
 
 No hace falta cambiar código.
+
+El archivo actual mide aproximadamente 105 MB y supera el límite de 100 MiB de GitHub, por lo que no se podrá subir al repositorio tal cual. También supera el límite de carga de archivos estáticos de 100 MB de Vercel Hobby. Reduce el tamaño del MP4 por debajo de ambos límites antes de subir y desplegarlo.
 
 ### Opción 2: URL externa
 
@@ -100,7 +102,7 @@ Crea un archivo `.env` en la raíz:
 VITE_VIDEO_URL=https://tu-dominio.com/video/aquaponics.mp4
 ```
 
-También puedes configurar esta variable en Vercel. El reproductor usa `/video/aquaponics.mp4` si la variable está vacía.
+También puedes configurar esta variable en Vercel. El reproductor usa `/video/Acuaponia.mp4` si la variable está vacía.
 
 Si el video no existe o falla, la interfaz muestra un mensaje amable con un enlace a los datos, sin romper la página.
 

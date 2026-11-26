@@ -3,7 +3,7 @@ import { videoChapters } from '../data/aquaponics'
 import Icon from './Icons'
 
 const VIDEO_SRC =
-  (import.meta.env.VITE_VIDEO_URL || '').trim() || '/video/aquaponics.mp4'
+  (import.meta.env.VITE_VIDEO_URL || '').trim() || '/video/Acuaponia.mp4'
 
 export default function VideoSection() {
   const [playing, setPlaying] = useState(false)
